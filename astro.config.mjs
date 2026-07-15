@@ -7,7 +7,7 @@ import rehypeKatex from 'rehype-katex';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://sacra-ds.github.io',
-  base: '/sacra-ds/',
+  base: '/',
   integrations: [sitemap()],
   markdown: {
     remarkPlugins: [remarkMath],
