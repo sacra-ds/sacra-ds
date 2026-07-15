@@ -1,0 +1,43 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import defaultCover from '../assets/covers/default_cover.jpg';
+import defaultThumb from '../assets/covers/default_thumb.jpg';
+
+interface Props {
+  image?: ImageMetadata;
+  title: string;
+  /** Rendered width in px for the optimized image. */
+  width?: number;
+  /** Which built-in fallback to show when no image is set. */
+  variant?: 'cover' | 'thumb';
+}
+
+const { image, title, width = 800, variant = 'cover' } = Astro.props;
+const fallback = variant === 'thumb' ? defaultThumb : defaultCover;
+const cover = image ?? fallback;
+---
+
+<div class={`cover cover--${variant}`}>
+  <Image src={cover} alt={`Figure from “${title}”`} width={width} class="img" />
+</div>
+
+<style>
+  .cover {
+    aspect-ratio: 3 / 2;
+    width: 100%;
+    border: 1px solid var(--rule);
+    background: var(--paper-raised);
+    overflow: hidden;
+  }
+
+  .cover--thumb {
+    aspect-ratio: 1 / 1;
+  }
+
+  .img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

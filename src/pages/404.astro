@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/links';
+---
+
+<BaseLayout title="Page not found" description="The page you were looking for does not exist.">
+  <div class="wrap container">
+    <p class="kicker">404</p>
+    <h1>Page not found</h1>
+    <p>
+      This page does not exist — perhaps it was moved, or the address has a typo.
+      You can return to the <a href={withBase('/')}>home page</a>.
+    </p>
+  </div>
+</BaseLayout>
+
+<style>
+  .container {
+    padding-block: var(--space-9);
+    max-width: 46rem;
+  }
+  h1 {
+    font-size: var(--step-4);
+    margin-block: var(--space-3) var(--space-5);
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+import { isOwner } from '../lib/format';
+
+interface Props {
+  authors: string[];
+}
+
+const { authors } = Astro.props;
+---
+
+<span class="authors">
+  {
+    authors.map((author, i) => (
+      <>
+        {isOwner(author) ? <strong>{author}</strong> : author}
+        {i < authors.length - 1 && ', '}
+      </>
+    ))
+  }
+</span>
+
+<style>
+  strong {
+    font-weight: 600;
+  }
+</style>

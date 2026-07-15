@@ -1,0 +1,28 @@
+---
+interface Props {
+  title: string;
+  /** Heading level, defaults to h2. */
+  as?: 'h1' | 'h2' | 'h3';
+  id?: string;
+}
+
+const { title, as: Tag = 'h2', id } = Astro.props;
+---
+
+<div class="section-heading">
+  <Tag id={id}>{title}</Tag>
+</div>
+
+<style>
+  .section-heading {
+    margin-block: var(--space-8) var(--space-6);
+    border-bottom: 1px solid var(--rule);
+    padding-block-end: var(--space-3);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-size: var(--step-2);
+  }
+</style>

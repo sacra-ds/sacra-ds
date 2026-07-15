@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import { email } from '../lib/lab_identity';
+
+const MAP_EMBED_URL =
+  'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d816.7795888295266!2d135.7828002!3d35.0287689!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6001085700897941%3A0x6593f2e562efc47c!2sGraduate%20School%20of%20Science%20Building%20Number%202%2C%20Kitashirakawa%20Oiwakech%C5%8D%2C%20Sakyo%20Ward%2C%20Kyoto%2C%20606-8224!5e0!3m2!1sen!2sjp!4v1783661167691!5m2!1sen!2sjp';
+---
+
+<BaseLayout title="Access" description="How to find and contact us — address, directions, and map.">
+  <div class="wrap">
+    <h1 class="sr-only">Access</h1>
+    <div class="grid">
+      <div class="info">
+        <h2>Address</h2>
+        <p class="address">
+          <span>Graduate School of Science Building Number 2, Room 511B</span><br />
+          <span>Kitashirakawa-Oiwakecho, Sakyo-ku, Kyoto 606-8224, Japan</span>
+        </p>
+
+        <h2>Getting here</h2>
+        <ul class="directions">
+          <li>Kyoto Station → (Subway) → Imadegawa St. → (Bus 203) → Kyodai Nogakubumae</li>
+          <li>Kyoto Station → (Bus 206) → Kyodai Nogakubumae</li>
+        </ul>
+
+        <h2>Contact</h2>
+        <p><a href={`mailto:${email}`}>{email}</a></p>
+      </div>
+      <div class="map-col">
+        <MapEmbed src={MAP_EMBED_URL} title="Group location" />
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(16rem, 30rem) 1fr;
+    gap: var(--space-2);
+    align-items: start;
+  }
+  .info h2 {
+    font-size: var(--step-0);
+    font-family: var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    margin-block: var(--space-5) var(--space-2);
+  }
+  .info h2:first-child {
+    margin-block-start: 0;
+  }
+  .address {
+    line-height: 1.7;
+  }
+  .directions {
+    line-height: 1.7;
+  }
+  @media (max-width: 60rem) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

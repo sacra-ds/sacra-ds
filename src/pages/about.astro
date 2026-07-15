@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { groupName } from '../lib/lab_identity';
+---
+
+<BaseLayout
+  title="About"
+  description={`Developing new ways to generate scientific hypotheses from data — about the ${groupName}.`}
+>
+  <div class="wrap">
+    <h1>Data-Driven Scientific Hypothesis Generation Unit</h1>
+    <p class="tagline">Developing new ways to generate scientific hypotheses from data</p>
+
+    <div class="prose">
+      <p>
+        Traditionally, scientific research has followed a human-led cycle: researchers
+        formulate hypotheses from experimental or observational data, develop theories,
+        derive predictions, and test those predictions through further experiments or
+        observations.
+      </p>
+      <p>
+        Today, advances in data analysis and machine learning are opening up new
+        approaches. Researchers are exploring ways to identify governing equations,
+        causal relationships, and other underlying principles directly from large and
+        complex datasets.
+      </p>
+      <p>
+        Our unit studies how the process of generating hypotheses from data can be made
+        more systematic. By developing mathematical and computational methods for this
+        purpose, we aim to accelerate parts of the scientific research process and
+        support the discovery of new patterns and principles.
+      </p>
+      <p>
+        In the longer term, we are also interested in "meta-science": the study of
+        scientific discovery itself as a process that can be described, analyzed, and
+        potentially understood as an emergent phenomenon.
+      </p>
+      <hr />
+      <p>
+        This unit is one of three units within
+        <a href="https://sci.kyoto-u.ac.jp/ja/SACRA/rsec/unit" target="_blank" rel="noopener">SACRA-Research ↗</a>,
+        Graduate School of Science, Kyoto University.
+      </p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  h1 {
+    font-size: var(--step-3);
+    max-width: 24ch;
+    margin-block-end: var(--space-3);
+  }
+  .tagline {
+    font-size: var(--step-1);
+    color: var(--ink-soft);
+    font-style: italic;
+    max-width: 40ch;
+    margin-block-end: var(--space-6);
+  }
+</style>

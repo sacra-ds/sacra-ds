@@ -1,0 +1,47 @@
+---
+interface Props {
+  doi?: string;
+  erratum?: string;
+  arxiv?: string;
+  pdf?: string;
+}
+
+const { doi, erratum, arxiv, pdf } = Astro.props;
+const links = [
+  doi && { label: 'DOI', href: `https://doi.org/${doi}` },
+  erratum && { label: 'Erratum', href: `https://doi.org/${erratum}` },
+  arxiv && { label: 'arXiv', href: `https://arxiv.org/abs/${arxiv}` },
+  pdf && { label: 'PDF', href: pdf },
+].filter(Boolean) as { label: string; href: string }[];
+---
+
+{
+  links.length > 0 && (
+    <span class="pub-links">
+      {links.map((link) => (
+        <a href={link.href}>{link.label}</a>
+      ))}
+    </span>
+  )
+}
+
+<style>
+  .pub-links {
+    display: inline-flex;
+    gap: var(--space-3);
+    font-family: var(--sans);
+    font-size: var(--step--1);
+  }
+
+  .pub-links a {
+    border: 1px solid var(--rule);
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    color: var(--accent);
+  }
+
+  .pub-links a:hover {
+    text-decoration: none;
+    border-color: var(--accent);
+  }
+</style>

@@ -1,0 +1,49 @@
+---
+import '@fontsource-variable/source-serif-4';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import SEO from '../components/SEO.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { withBase } from '../lib/links';
+
+interface Props {
+  title: string;
+  description: string;
+  isHome?: boolean;
+  /** Page colour theme. Defaults to the light "paper" theme; "dark" flips the tokens. */
+  theme?: 'light' | 'dark';
+  /** Show the site header. The home page sets this false so it leads with the hero. */
+  header?: boolean;
+}
+
+const { title, description, isHome = false, theme = 'light', header = true } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <meta name="generator" content={Astro.generator} />
+    <SEO title={title} description={description} isHome={isHome} />
+  </head>
+  <body class={theme === 'dark' ? 'theme-dark' : undefined}>
+    {header && <Header />}
+    <main class={header ? 'with-header' : undefined}>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  main {
+    flex: 1;
+  }
+  /* Pages with the header get top breathing room; the home hero sits flush. */
+  main.with-header {
+    padding-block-start: var(--space-7);
+  }
+</style>

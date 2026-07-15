@@ -1,0 +1,65 @@
+---
+import { groupName, monogram, profileLinks } from '../lib/lab_identity';
+
+const links = profileLinks;
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+  <div class="wrap inner">
+    <div class="contact">
+      <p class="name">{groupName}</p>
+    </div>
+    <nav aria-label="Profiles and contact">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+  </div>
+  <div class="wrap colophon">
+    <p>© {year} {monogram} · Built with Astro</p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    margin-block-start: var(--space-9);
+    background: var(--accent-strong);
+    padding-block: var(--space-7) var(--space-6);
+    font-size: var(--step--1);
+    color: var(--gold);
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-5);
+  }
+
+  .name {
+    font-weight: 600;
+  }
+
+  nav a {
+    color: var(--gold);
+  }
+
+  nav a:hover {
+    color: var(--gold-soft);
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    font-family: var(--sans);
+    align-content: start;
+  }
+
+  .colophon {
+    margin-block-start: var(--space-6);
+    color: var(--gold-soft);
+    font-family: var(--sans);
+  }
+</style>

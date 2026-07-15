@@ -1,0 +1,72 @@
+---
+interface Props {
+  name: string;
+  description: string;
+  url: string;
+  language?: string;
+  tags?: string[];
+  authors?: string[];
+}
+
+const { name, description, url, language, tags = [], authors = [] } = Astro.props;
+const chips = [language, ...tags].filter(Boolean) as string[];
+---
+
+<article class="repo">
+  <h3><a href={url} target="_blank" rel="noopener">{name} ↗</a></h3>
+  <p class="desc">{description}</p>
+  {
+    chips.length > 0 && (
+      <p class="chips">
+        {chips.map((c) => (
+          <span class="chip">{c}</span>
+        ))}
+      </p>
+    )
+  }
+  {authors.length > 0 && <p class="authors">{authors.join(', ')}</p>}
+</article>
+
+<style>
+  .repo {
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--rule);
+  }
+  .repo:last-of-type {
+    border-bottom: none;
+  }
+  h3 {
+    font-size: var(--step-1);
+  }
+  h3 a {
+    color: var(--ink);
+  }
+  h3 a:hover {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .desc {
+    color: var(--ink-soft);
+    margin-block: var(--space-2);
+    max-width: 60ch;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block: var(--space-2);
+  }
+  .chip {
+    font-family: var(--sans);
+    font-size: var(--step--1);
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+  }
+  .authors {
+    font-family: var(--sans);
+    font-size: var(--step--1);
+    color: var(--ink-soft);
+  }
+</style>

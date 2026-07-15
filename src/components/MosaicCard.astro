@@ -1,0 +1,69 @@
+---
+import type { ImageMetadata } from 'astro';
+import CoverImage from './CoverImage.astro';
+import UpdatedBadge from './UpdatedBadge.astro';
+
+interface Props {
+  href: string;
+  title: string;
+  subtitle?: string;
+  /** Small label above the title: date, tags, "Current focus", … */
+  kicker?: string;
+  image?: ImageMetadata;
+  /** When set, an "Updated · Mon YYYY" badge overlays the cover. */
+  updated?: Date;
+}
+
+const { href, title, subtitle, kicker, image, updated } = Astro.props;
+---
+
+<article class="m-card">
+  <a href={href} class="m-image" tabindex="-1" aria-hidden="true">
+    <CoverImage image={image} title={title} />
+    <UpdatedBadge date={updated} />
+  </a>
+  {kicker && <p class="kicker m-kicker">{kicker}</p>}
+  <h3 class="m-title"><a href={href}>{title}</a></h3>
+  {subtitle && <p class="m-subtitle">{subtitle}</p>}
+</article>
+
+<style>
+  .m-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .m-image {
+    display: block;
+    position: relative;
+  }
+
+  .m-image:hover :global(img) {
+    opacity: 0.92;
+  }
+
+  .m-kicker {
+    margin-block-start: var(--space-1);
+  }
+
+  .m-title {
+    font-size: var(--step-1);
+    line-height: 1.2;
+  }
+
+  .m-title a {
+    color: var(--ink);
+  }
+
+  .m-title a:hover {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .m-subtitle {
+    color: var(--ink-soft);
+    font-size: var(--step--1);
+    line-height: 1.6;
+  }
+</style>

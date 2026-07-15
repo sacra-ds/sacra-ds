@@ -1,0 +1,85 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import MosaicCard from '../../components/MosaicCard.astro';
+import PublicationItem from '../../components/PublicationItem.astro';
+import { sortDate, badgeDate } from '../../lib/format';
+import { withBase } from '../../lib/links';
+import { groupName } from '../../lib/lab_identity';
+
+const topics = (await getCollection('research', ({ data }) => !data.draft)).sort(
+  (a, b) => sortDate(b.data) - sortDate(a.data)
+);
+
+const publications = await getCollection('publications');
+const papers = publications
+  .filter((p) => p.data.type !== 'thesis')
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const theses = publications
+  .filter((p) => p.data.type === 'thesis')
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout
+  title="Research"
+  description={`Research topics and publications of the ${groupName}.`}
+>
+  <div class="wrap">
+    <h1 class="sr-only">Research</h1>
+    <p class="intro">
+      Our unit studies how the process of generating hypotheses from data can
+      be made more systematic. By developing mathematical and computational 
+      methods for this purpose, we aim to accelerate parts of the scientific 
+      research process and support the discovery of new patterns and principles.
+    </p>
+
+    {
+      topics.length > 0 && (
+        <div class="mosaic">
+          {topics.map((t) => (
+            <MosaicCard
+              href={withBase(`/research/${t.id}/`)}
+              title={t.data.title}
+              subtitle={t.data.summary}
+              kicker={t.data.kicker}
+              image={t.data.image}
+              updated={badgeDate(t.data)}
+            />
+          ))}
+        </div>
+      )
+    }
+
+    <SectionHeading title="Publications" />
+    <div class="list">
+      {papers.map((pub) => <PublicationItem pub={pub} />)}
+    </div>
+
+    {
+      theses.length > 0 && (
+        <>
+          <SectionHeading title="Theses" />
+          <div class="list">
+            {theses.map((pub) => (
+              <PublicationItem pub={pub} />
+            ))}
+          </div>
+        </>
+      )
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .intro {
+    max-width: 60ch;
+    color: var(--ink-soft);
+    margin-block-end: var(--space-7);
+    font-size: var(--step-1);
+    line-height: 1.6;
+  }
+  .list {
+    max-width: 56rem;
+  }
+</style>

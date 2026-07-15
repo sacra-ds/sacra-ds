@@ -1,0 +1,180 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import defaultPhoto from '../assets/members/profile_0.jpg';
+import { groupName } from '../lib/lab_identity';
+
+const GROUPS = [
+  { key: 'staff', label: 'Staff' },
+  {
+    key: 'student',
+    label: 'Students',
+    link: { href: 'https://sci.kyoto-u.ac.jp/ja/SACRA/rsec/info', label: 'Admission information ↗' },
+  },
+  { key: 'collaborator', label: 'Collaborators' },
+  { key: 'alumni', label: 'Alumni' },
+] as const;
+
+const all = await getCollection('members');
+const byGroup = GROUPS.map((g) => ({
+  ...g,
+  people: all
+    .filter((m) => m.data.group === g.key)
+    .sort(
+      (a, b) =>
+        a.data.order - b.data.order ||
+        (a.data.date?.valueOf() ?? 0) - (b.data.date?.valueOf() ?? 0) ||
+        a.data.name.localeCompare(b.data.name)
+    ),
+})).filter((g) => g.people.length > 0);
+---
+
+<BaseLayout
+  title="Members"
+  description={`Members of the ${groupName}: staff, students, and collaborators.`}
+>
+  <div class="wrap">
+    <h1 class="sr-only">Members</h1>
+    {
+      byGroup.map((group) => (
+        <section class="group">
+          <div class="group-heading">
+            <h2>{group.label}</h2>
+            {group.link && (
+              <a class="group-link" href={group.link.href} target="_blank" rel="noopener">
+                {group.link.label}
+              </a>
+            )}
+          </div>
+          <ul class="people">
+            {group.people.map((m) => (
+              <li class="person">
+                <div class="photo">
+                  <Image src={m.data.photo ?? defaultPhoto} alt={m.data.name} width={240} />
+                </div>
+                <div class="info">
+                  <p class="name">{m.data.name}</p>
+                  <ul class="positions">
+                    {m.data.positions.map((p) => (
+                      <li>
+                        <span class="pos-title">{p.title}</span>{
+                          p.affiliation && <span class="pos-affil">, {p.affiliation}</span>
+                        }
+                      </li>
+                    ))}
+                  </ul>
+                  {m.data.website && (
+                    <p class="site">
+                      <a href={m.data.website} target="_blank" rel="noopener">
+                        Personal site ↗
+                      </a>
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
+
+<style>
+  .group {
+    margin-block-end: var(--space-7);
+  }
+  .group-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block-end: var(--space-2);
+    border-bottom: 1px solid var(--rule);
+    margin-block-end: var(--space-5);
+  }
+  .group-heading h2 {
+    font-size: var(--step-1);
+  }
+  .group-link {
+    font-family: var(--sans);
+    font-size: var(--step--1);
+    white-space: nowrap;
+  }
+
+  /* One member per row, with a comfortable max line length. */
+  .people {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-7);
+    max-width: 60rem;
+  }
+  .person {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  /* 3:4 portrait box; any image is cropped to fit, no distortion. */
+  .photo {
+    aspect-ratio: 3 / 4;
+    width: 100%;
+    /* border: 1px solid var(--rule); */
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--accent-soft);
+  }
+  .photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .info {
+    padding-block-start: var(--space-3);
+  }
+  .info .name {
+    font-weight: 600;
+    font-size: var(--step-0);
+    line-height: 1.2;
+  }
+  .info .positions {
+    list-style: none;
+    padding: 0;
+    margin-block-start: var(--space-1);
+    font-family: var(--sans);
+    font-size: var(--step--1);
+  }
+  .info .positions li {
+    margin-block-start: var(--space-1);
+  }
+  .info .positions li:first-child {
+    margin-block-start: 0;
+  }
+  .pos-title {
+    color: var(--ink);
+  }
+  .pos-affil {
+    color: var(--ink-soft);
+  }
+  .info .site {
+    font-family: var(--sans);
+    font-size: var(--step--1);
+    margin-block-start: var(--space-2);
+  }
+
+  @media (max-width: 45rem) {
+    /* .person {
+      display: grid;
+      grid-template-columns: 1fr;
+    } */
+    .people {
+      display: flex;
+      flex-direction: column;
+    }
+  }
+</style>

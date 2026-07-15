@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/links';
+import { groupName, tagline } from '../lib/lab_identity';
+---
+
+<BaseLayout title={groupName} description={tagline} isHome header={false}>
+  <section class="hero theme-dark">
+    <div class="wrap hero-inner">
+      <p class="kicker">SACRA · Kyoto University</p>
+      <h1>{groupName}</h1>
+      <p class="tagline">{tagline}</p>
+      <p class="hero-links">
+        <a href={withBase('/members/')}>Members →</a>
+        <a href={withBase('/research/')}>Research →</a>
+        <a href={withBase('/about/')}>About →</a>
+        <a href={withBase('/access/')}>Access →</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+  .hero-inner {
+    position: relative;
+    padding-block: var(--space-9);
+    overflow: hidden;
+  }
+  h1 {
+    font-size: var(--step-5);
+    font-weight: 600;
+    max-width: 18ch;
+    margin-block: var(--space-4) var(--space-4);
+  }
+  .tagline {
+    font-size: var(--step-1);
+    color: var(--ink);
+    max-width: 40ch;
+    font-style: italic;
+  }
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    margin-block-start: var(--space-6);
+    font-family: var(--sans);
+    font-size: var(--step--1);
+  }
+  /* Match the header nav: light by default, gold on hover. Inside the dark
+     hero, --ink is the light off-white (like the header's --paper). */
+  .hero-links a {
+    color: var(--ink);
+  }
+  .hero-links a:hover {
+    color: var(--gold);
+    text-decoration: none;
+  }
+</style>

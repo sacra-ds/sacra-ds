@@ -1,0 +1,85 @@
+---
+import { wordmark } from '../lib/lab_identity';
+import { withBase } from '../lib/links';
+
+const navItems = [
+  { href: withBase('/members/'), label: 'Members' },
+  { href: withBase('/research/'), label: 'Research' },
+  { href: withBase('/about/'), label: 'About' },
+  { href: withBase('/access/'), label: 'Access' },
+];
+
+const currentPath = Astro.url.pathname;
+const home = withBase('/');
+const isCurrent = (href: string) =>
+  href === home ? currentPath === home : currentPath.startsWith(href);
+---
+
+<header>
+  <div class="wrap inner">
+    <a class="wordmark" href={withBase('/')}>{wordmark}</a>
+    <nav aria-label="Main navigation">
+      {
+        navItems.map((item) => (
+          <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<style>
+  header {
+    background: var(--accent-strong);
+  }
+
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-5);
+    padding-block: var(--space-5);
+  }
+
+  .wordmark {
+    font-family: var(--serif);
+    font-size: var(--step-2);
+    color: var(--paper);
+    letter-spacing: 0.01em;
+  }
+
+  .wordmark:hover {
+    text-decoration: none;
+    color: var(--gold);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    font-family: var(--sans);
+    font-size: var(--step-0);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  nav a {
+    color: var(--paper);
+    padding: var(--space-1) var(--space-3);
+  }
+
+  nav a:hover {
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  /* Selected tab: bold gold with an underline on the dark-blue bar. */
+  nav a[aria-current='page'] {
+    color: var(--gold);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+</style>
